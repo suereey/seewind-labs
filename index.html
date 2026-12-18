@@ -268,14 +268,69 @@ nav .brand,.footerMark{flex:none}
 .pilotLinks{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
 #pilot .pilotLinks .action{margin:0}
 .pilotLinks .softLink{color:#d6e4ff}
-#contact{background:linear-gradient(110deg,#f5f8ff,#e9f1ff);border-top:1px solid var(--hair);padding-block:clamp(26px,2vw,32px)}
-.contactRow{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5%}
-.contactRow h2{font-size:clamp(2rem,3.45vw,3.25rem)}
-#contact .kicker{margin-bottom:10px}
-.contactRow p{margin-top:10px;color:var(--gray);max-width:50ch;text-wrap:pretty;font-size:1.06rem}
-.contactAddress{display:flex;align-items:center;gap:14px;font-size:clamp(1.38rem,2.46vw,2.45rem);font-weight:700;color:#2142be;letter-spacing:-.045em;line-height:1.35}
-.contactAddress span{user-select:all;overflow-wrap:anywhere}
-.contactInfo p{margin-top:8px;font-size:.96rem}
+/* A compact contact strip for readers who reach the end of the page. */
+#contact{
+  color:white;background:linear-gradient(110deg,#1638be,#254ce3 65%,#1e43cf);
+  position:relative;isolation:isolate;padding-block:clamp(32px,3.15vw,52px)
+}
+#contact::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff42 1px,transparent 1.2px) 0/18px 18px;mask-image:linear-gradient(90deg,transparent 34%,#000 100%);pointer-events:none}
+#contact :focus-visible{outline-color:white}
+.contactRow{display:flex;align-items:center;justify-content:space-between;gap:24px 5%}
+.contactRow h2{font-size:clamp(2rem,3.05vw,3.1rem);max-width:19em}
+#contact .kicker{color:#e1eaff;margin-bottom:10px}
+.contactRow p{margin-top:10px;color:#f1f6ff;text-wrap:pretty;max-width:60ch;font-size:1.06rem}
+.contactInfo{display:grid;gap:10px;justify-items:start;min-width:0;flex:none;max-width:100%}
+.contactInfo .action{min-width:min(100%,200px);color:#153297;background:#fff}
+.contactInfo .action:hover{background:#eaf1ff}
+.contactInfo p{margin:0;font-size:.93rem}
+.contactLine{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;flex-wrap:wrap}
+.contactAddress{user-select:all;overflow-wrap:anywhere;display:block;min-width:0;font-size:1.16rem;line-height:1.4;font-weight:bold;letter-spacing:-.025em}
+#contact .contactAddress{font-size:clamp(1.15rem,1.8vw,1.62rem)}
+#contact a.contactAddress[href]{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff80}
+#contact a.contactAddress[href]:hover{text-decoration-color:white}
+.contactCopy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 9px;font-weight:700;border-radius:7px;font-size:.9rem}
+.contactCopy:hover{background:#ffffff29}
+#contact [hidden],#contactDialog [hidden]{display:none}
+#contactDialog{width:min(92vw,506px);border:none;border-radius:20px;box-shadow:0 20px 80px #07153840}
+#contactDialog::backdrop{background:rgb(7 19 46 / .48);backdrop-filter:blur(5px)}
+#contactDialog .dialogInner{padding:clamp(20px,4vw,32px)}
+#contactDialog .identity{display:flex;align-items:center;gap:8px;letter-spacing:-.05em;font-weight:700;font-size:1.15rem}
+.identity svg{width:30px;height:30px;color:var(--blue)}
+#contactDialog .close{color:var(--gray);width:40px;height:40px}
+#contactDialog .close:hover{background:var(--paper)}
+#contactDialog h2{font-size:clamp(1.78rem,5.4vw,2.32rem);margin:0 0 10px}
+#contactDialog .contactLead{margin-bottom:20px;line-height:1.5;text-wrap:pretty}
+#contactDialog .action{width:100%;min-height:50px;font-size:1rem}
+#contactDialog .contactLine{justify-content:space-between;background:#f2f6ff;color:#1d3cba;padding:8px 10px 8px 16px;border-radius:10px}
+#contactDialog .contactCopy:hover{background:#e0eaff}
+#contactDialog .contactAddress[href]:hover{text-decoration:underline;text-underline-offset:4px}
+#contactDialog .contactMail{margin-top:14px}
+#contactDialog .contactHint{font-size:.92rem;line-height:1.48;text-align:center;text-wrap:balance;margin:16px auto 0}
+#contactDialog .contactHint:empty,.copyNote:empty{display:none}
+.contactInfo .copyNote,#contactDialog .copyNote{margin:4px 0 0;font-size:.9rem;line-height:1.4}
+#contactDialog .copyNote{color:var(--mint)}
+@media(max-width:900px){.contactRow{flex-direction:column;align-items:flex-start;gap:16px}.contactInfo{width:100%;gap:10px}}
+@media(max-width:500px){
+  #contactDialog .dialogInner{padding:20px}
+  #contactDialog .contactLine{padding:6px 8px 6px 12px;gap:5px}
+  .contactAddress{font-size:1rem}
+  .contactCopy{min-width:42px;padding:6px}
+  .contactCopy .copyText{display:none}
+  .contactRow p{font-size:1rem}
+}
+@media(max-width:370px){
+  #contactDialog .contactLine{padding-inline:8px}
+  #contactDialog .contactAddress{font-size:.94rem}
+}
+
+#contactDialog .contactLine{flex-wrap:nowrap}
+#contactDialog .contactCopy{flex-shrink:0}
+#contactDialog .contactHint{max-width:44ch}
+#contactDialog .contactCopy .icon{width:1.25em;height:1.25em}
+#contactDialog h2:focus{outline:0}
+#contactDialog [data-email-line],.contactInfo [data-email-line]{min-width:0;max-width:100%}
+#contactDialog .contactHint:only-child{margin-top:0}
+@media(max-width:370px){#contactDialog .dialogInner{padding:16px}#contactDialog .contactCopy{min-width:36px}}
 .footerMark{display:grid;justify-items:start;gap:4px}
 .footerMark>span{font-size:.9rem;color:var(--gray)}
 footer p{max-width:44ch}
@@ -310,7 +365,6 @@ footer p{max-width:44ch}
   .stage{padding-block:14px}
   .stage h3{font-size:1.25rem}
   .questions{grid-template-columns:33% 63%}
-  .contactAddress{gap:9px}
   footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:14px}
 }
 
@@ -355,9 +409,6 @@ footer p{max-width:44ch}
   .answers details p{margin-right:0}
   .answers summary{gap:14px}
   .ask{margin-top:12px}
-  .contactRow{grid-template-columns:1fr;gap:16px}
-  .contactRow p{max-width:52ch}
-  .contactAddress{font-size:clamp(1.35rem,4vw,2.15rem);gap:10px}
   footer .wrap{align-items:start;flex-direction:column;gap:12px}
   .dialogInner{padding:20px}
   dialog h2{font-size:1.6rem}
@@ -369,8 +420,8 @@ footer p{max-width:44ch}
   .workbench,.results{padding:14px}
   .check{font-size:.93rem}
 }
-@media(max-width:440px){nav .contactNav .icon{display:none}.contactRow p{font-size:1rem}.contactInfo p{font-size:.9rem}}
-@media(max-width:365px){nav .brand{font-size:1rem;gap:4px}nav .brand svg{width:23px}nav .contactNav{font-size:.875rem;padding-inline:9px}nav.wrap{gap:6px}.contactAddress{font-size:1.2rem}}
+@media(max-width:440px){nav .contactNav .icon{display:none}}
+@media(max-width:365px){nav .brand{font-size:1rem;gap:4px}nav .brand svg{width:23px}nav .contactNav{font-size:.875rem;padding-inline:9px}nav.wrap{gap:6px}}
 /* Keep the model and its verdict together on short laptop screens. */
 @media(min-width:891px) and (max-height:879px){
   :root{--nav-height:62px;--demo-space:26px}
@@ -394,6 +445,7 @@ footer p{max-width:44ch}
 <defs>
 <symbol id="logo" viewBox="0 0 40 40"><path d="M1 11 20 0 39 11 30 16 20 10 10 16Z" fill="currentColor"/><path fill="currentColor" d="m1 17 19 11L39 17V27L20 38 1 27z"/><path fill="#7894ff" d="m11 19 9-5 9 5-9 5z"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.1" y="4.75" width="19.8" height="14.5" rx="2.5"/><path d="m3 6 9 7 9-7"/></g></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="8" width="12" height="13" rx="2.25"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h.5"/></g></symbol>
 <symbol id="doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 8v13.5H5v-19z M13 3v6h6M8.5 13h7m-7 4h5"/></g></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.4q0-2.2 2-1.1l12 7.3q2 1.4 0 2.8L8 20.7q-2 1.1-2-1.1Z"/></symbol>
 </defs></svg>
@@ -434,7 +486,7 @@ footer p{max-width:44ch}
 <div class="flex"><button class="softLink" id="downloadCase">Download JSON</button><button class="action ghost" data-open="report"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>View report</button></div></div>
 </section>
 <section id="pilot"><div class="wrap">
-<div><div class="kicker">Proposed pilot</div><h2>Turn one past mistake into a release test.</h2><p class="intro">Pick a model edit your team still checks by hand. A fictional example with the same failure mode is enough to start.</p><div class="pilotLinks"><button class="action" data-open="briefDialog">Draft a pilot brief</button><a class="softLink" href="#contact">Discuss a pilot</a></div></div>
+<div><div class="kicker">Proposed pilot</div><h2>Turn one past mistake into a release test.</h2><p class="intro">Pick a model edit your team still checks by hand. A fictional example with the same failure mode is enough to start.</p><div class="pilotLinks"><button class="action" data-open="briefDialog">Draft a pilot brief</button><a class="softLink" data-topic="pilot" href="#contact">Discuss a pilot</a></div></div>
 <div class="stages">
 <div class="stage"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12h40M5 27h38M11 12V4m26 8V4m-17 9v14M28 13v14M8 38h32m-32-5v10m32-10v10"/></svg>
 <div><h3>Agree on the correct edit</h3><p>Your engineer defines the starting model, what should change, and which fields must stay fixed. We choose one export format.</p></div></div>
@@ -442,7 +494,7 @@ footer p{max-width:44ch}
 <div class="stage"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M26 40H6V6h26v14M12 14h14M12 21h10M12 28h7"/><circle cx="34" cy="33" r="11"/><path d="m28 33 4 4 8-8"/></svg><div><h3>Rerun before each release</h3><p>Compare exported models against the agreed answers. Keep the test inputs, expected results, comparison script and sample report.</p></div></div>
 </div></div></section>
 <section id="faq" aria-labelledby="faqTitle"><div class="wrap questions">
-<div><div class="kicker">FAQ</div><h2 id="faqTitle">Before you run a test</h2><a class="softLink ask" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Ask a question</a></div>
+<div><div class="kicker">FAQ</div><h2 id="faqTitle">Before you run a test</h2><a class="softLink ask" data-topic="faq" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Ask a question</a></div>
 <div class="answers">
 <details open><summary>Why can the solver miss a misplaced load?</summary>
 <p>The solver calculates reactions for the model it receives. On this beam, placing the load 6 m from the left gives a balanced result. The engineer asked for 2 m. Comparing those positions catches the error.</p></details>
@@ -457,18 +509,52 @@ footer p{max-width:44ch}
 <p>A pass applies only to the checks shown for this one edit. Structural safety, code compliance and engineering approval require separate professional review.</p></details>
 </div></div></section>
 <section id="contact" aria-labelledby="contactTitle" tabindex="-1">
-<div class="wrap contactRow">
-<div><div class="kicker">Contact us</div><h2 id="contactTitle">Have a question?</h2>
-<p>Which change to a model does your team still check by hand?</p></div>
-<div class="contactInfo">
-<!-- Keep the sample address inert until the mailbox is ready. -->
-<div class="contactAddress"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span translate="no">hello@seewindlabs.com</span></div>
-<p>Demo address only. This inbox is not active yet.</p>
-</div>
-</div>
+  <div class="wrap contactRow">
+    <div>
+      <div class="kicker">Contact SeeWind Labs</div>
+      <h2 id="contactTitle">What do you still check by hand?</h2>
+      <p>Tell us about a model edit or ask a question about SolverWitness.</p>
+    </div>
+    <div class="contactInfo">
+      <div data-email-line>
+        <div class="contactLine">
+          <a class="contactAddress" data-email-address id="stripAddress" translate="no">hello@seewindlabs.com</a>
+          <button class="contactCopy" type="button" data-copy-email="stripAddress" data-requires-email hidden aria-label="Copy email address" aria-describedby="stripCopyNote">
+            <svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span class="copyText">Copy</span>
+          </button>
+        </div>
+        <p class="copyNote" role="status" id="stripCopyNote"></p>
+      </div>
+      <a class="action" href="#contact" id="footerContact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>Contact us</span></a>
+      <p id="contactDemo">Demo address only. This inbox is not active yet.</p>
+    </div>
+  </div>
 </section>
 </main>
 <footer><div class="wrap flex split"><div class="footerMark"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span class="word">SeeWind Labs</span></a><span>Building AI for the physical world.</span></div><p>Research prototype for software testing. No engineering design review, safety certification or professional sign-off.</p><a class="softLink" href="#top">Back to top</a></div></footer>
+<dialog id="contactDialog" aria-labelledby="contactHeading" aria-describedby="contactIntro">
+  <div class="dialogInner">
+    <div class="flex split">
+      <span class="identity"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>SeeWind Labs</span>
+      <button class="close" aria-label="Close contact window" type="button">×</button>
+    </div>
+    <div id="contactMain">
+      <h2 id="contactHeading" tabindex="-1" autofocus>Email the team</h2>
+      <p class="contactLead" id="contactIntro">Ask about SolverWitness or tell us about one model edit your team still checks by hand.</p>
+      <div data-email-line>
+        <div class="contactLine">
+          <a class="contactAddress" data-email-address id="dialogAddress" translate="no">hello@seewindlabs.com</a>
+          <button class="contactCopy" type="button" data-copy-email="dialogAddress" data-requires-email hidden aria-label="Copy email address" aria-describedby="dialogCopyNote">
+            <svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span class="copyText">Copy</span>
+          </button>
+        </div>
+        <p class="copyNote" role="status" id="dialogCopyNote"></p>
+      </div>
+      <a class="action contactMail" id="composeEmail" hidden data-requires-email><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>Write an email</span></a>
+      <p class="contactHint" id="contactHint">Demo address only. This inbox is not active yet.</p>
+    </div>
+  </div>
+</dialog>
 <dialog id="report" aria-labelledby="reportTitle"><div class="dialogInner">
 <div class="flex split"><span class="kicker">Sample report</span><button class="close" aria-label="Close report">×</button></div>
 <h2 id="reportTitle">Beam load relocation</h2>
@@ -642,6 +728,84 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
  el(id).showModal();
 });
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+// Set this to a verified, public inbox to enable mail links. Keep it empty for the demo.
+const contactEmail = '';
+const contactDialog = el('contactDialog');
+const contactTopics = {
+  general: {
+    title:'Email the team',
+    intro:'Ask about SolverWitness or tell us about one model edit your team still checks by hand.',
+    subject:'A question about SolverWitness'
+  },
+  pilot: {
+    title:'Discuss a pilot',
+    intro:'Which model edit would you like to turn into a release test? A fictional example is fine.',
+    subject:'Discuss a SolverWitness pilot'
+  },
+  faq: {
+    title:'Ask a question',
+    intro:'What would you like to know about the beam demo or the checks?',
+    subject:'A question about the SolverWitness checks'
+  }
+};
+function mailLink(topic) {
+  return 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(topic.subject);
+}
+if (contactEmail) {
+  for (const node of document.querySelectorAll('[data-email-address]')) {
+    node.textContent=contactEmail;
+    node.href=mailLink(contactTopics.general);
+  }
+  for (const node of document.querySelectorAll('[data-requires-email]'))node.hidden=false;
+  el('contactHint').textContent='We’ll start by email. If a call would help, we can find a time together.';
+  el('contactDemo').hidden=true;
+  el('footerContact').href=mailLink(contactTopics.general);
+  el('footerContact').querySelector('span').textContent='Write an email';
+}
+// Keep the anchor for direct links and browsers without dialog support.
+if (typeof contactDialog.showModal === 'function') {
+  for (const link of document.querySelectorAll('a[href="#contact"]')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls','contactDialog');
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      menu(false);
+      const topic=contactTopics[link.dataset.topic] || contactTopics.general;
+      el('contactHeading').textContent=topic.title;
+      el('contactIntro').textContent=topic.intro;
+      el('dialogCopyNote').textContent='';
+      if (contactEmail) {
+        el('composeEmail').href=mailLink(topic);
+        el('dialogAddress').href=mailLink(topic);
+      }
+      contactDialog.showModal();
+      contactDialog.scrollTop=0;
+    });
+  }
+}
+contactDialog.addEventListener('click',event=>{
+  if(event.target !== contactDialog)return;
+  const r=contactDialog.getBoundingClientRect();
+  if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)contactDialog.close();
+});
+for (const button of document.querySelectorAll('[data-copy-email]')) {
+  button.addEventListener('click',async()=>{
+    const address=el(button.dataset.copyEmail);
+    const note=el(button.getAttribute('aria-describedby'));
+    try{
+      await navigator.clipboard.writeText(address.textContent);
+      note.textContent='Email address copied.';
+    }catch{
+      const selection=window.getSelection();
+      const range=document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      note.textContent='Address selected. Use your device’s Copy command.';
+    }
+  });
+}
 </script>
 </body>
 </html>
