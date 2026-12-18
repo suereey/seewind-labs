@@ -235,11 +235,74 @@ section:not(.hero){padding-block:var(--section-space)}
 #demo .kicker{margin-bottom:8px}.demoTitle{align-items:end;flex-wrap:wrap}.demoTitle .caption{margin-bottom:6px}
 .bench{border:1px solid #cdd8e8;border-radius:19px;overflow:hidden;margin-top:20px;box-shadow:0 12px 48px #1639780e}
 .brief{background:var(--ink);color:#f6faff;padding:16px 24px;line-height:1.55;font-size:clamp(1rem,1.45vw,1.25rem);letter-spacing:-.01em}.brief b{color:#a9c3ff;text-wrap:pretty}.brief .icon{color:#a9c3ff;margin-right:12px}
-.grid{display:grid;grid-template-columns:56% 44%}.workbench{padding:22px 24px;background:linear-gradient(#f4f8ff,#fbfcff);border-right:1px solid var(--hair);min-width:0}
-#options{display:flex;gap:5px;padding:5px;border:1px solid var(--hair);border-radius:10px;background:#e7eef9}#options button{flex:1;padding:10px 3px;border-radius:6px;color:var(--gray);font-weight:bold;font-size:.95rem;transition:background .2s,color .2s}
-#options button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 6px #11275518}#options button:hover{color:var(--blue)}
-#elevation{display:block;width:100%;max-width:580px;margin:14px auto 8px}.workbench p{font-size:1.04rem;color:var(--gray);min-height:3.2em}.workbench p b{color:var(--ink)}
-.results{padding:22px 26px;align-self:center}.results h3{margin:6px 0 16px;font-size:clamp(1.42rem,2vw,1.94rem)}.results .caption{text-transform:uppercase;color:var(--gray)}
+/* SolverWitness release comparison */
+#demo .demoTitle h2{font-size:clamp(2rem,3.15vw,3.2rem)}
+#demo .demoTitle em{color:var(--blue);font-style:normal}
+#demo .sw-tools{padding:10px 22px;gap:10px;border-bottom:1px solid var(--hair)}
+#demo .sw-picker{gap:14px;font-weight:700}
+#demo #options{display:flex;gap:3px;padding:3px;border:1px solid var(--hair);border-radius:10px;background:#e7eef9}
+#demo #options button{font-weight:700;line-height:1;min-width:48px;min-height:36px;border-radius:7px;color:var(--gray)}
+#demo #options button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 1px 5px #10296026}
+#demo #options button:hover,#swReset:hover{color:var(--blue)}
+#swReset{font-size:.95rem;color:var(--gray)}
+#demo .sw-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(180deg,#f5f9ff,#fff)}
+#demo .sw-model{padding:16px 22px 13px}
+#demo .sw-model+.sw-model{border-left:1px solid var(--hair)}
+#demo .sw-model h3{font-size:clamp(1.05rem,1.52vw,1.29rem)}
+#demo .sw-model .flex{gap:5px}
+#demo .sw-model svg{display:block;width:100%;height:auto;max-height:clamp(140px,21vh,208px);margin:6px auto;background:radial-gradient(#ccdaf3aa .85px,transparent 1px) center / 15px 15px}
+#demo .sw-reactions{font-size:.95rem;color:var(--gray)}
+#demo .sw-reactions b{font:400 .96rem var(--mono);color:var(--ink)}
+#demo .sw-decision{padding:15px 22px;border-top:1px solid var(--hair);background:var(--paper)}
+#demo .sw-decision button{flex:none;min-height:46px;padding:13px 17px}
+#demo .sw-decision h3{font-size:clamp(1.12rem,1.64vw,1.4rem);line-height:1.28;letter-spacing:-.028em}
+#demo .sw-decision p:not(:empty){margin-top:5px;max-width:76ch}
+#demo .sw-decision[data-result="fail"]{background:#fff5ed}
+#demo .sw-decision[data-result="fail"] h3{color:#a43511}
+#demo .sw-decision[data-result="pass"]{background:#eefaf5}
+#demo .sw-decision[data-result="pass"] h3{color:var(--mint)}
+#demo #checks{margin-top:12px}
+#demo details[hidden]{display:none}
+#demo .check .status,#reportChecks .status{flex:none}
+#demo .sw-chart{border-top:1px solid var(--hair);margin-top:4px;padding-top:14px}
+#demo .sw-chart h3{font-size:1.15rem}
+#demo .sw-chart svg{display:block;width:min(100%,640px);margin:6px auto 0}
+#demo .sw-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.93rem;font-weight:bold}
+#demo .sw-key span:before{content:"";display:inline-block;width:25px;vertical-align:middle;margin-right:7px;border-top:3px solid}
+#demo .sw-key span:first-child{color:var(--blue)}
+#demo .sw-key span+span{color:#6e39ac}
+#demo .sw-key span+span:before{border-top-style:dashed}
+@media(max-width:850px){
+  #demo .sw-tools .caption,#demo .sw-reactions .sw-label{display:none}
+  #demo .sw-model{padding:12px 15px}
+}
+@media(max-width:730px){
+  #demo .demoTitle{gap:6px}
+  #demo .demoTitle h2{font-size:clamp(1.55rem,6.4vw,2.1rem)}
+  #demo .demoTitle em{display:block}
+  #demo .demoTitle .caption{display:none}
+  #demo .bench{margin-top:12px}
+  #demo .brief{padding:11px 14px;line-height:1.4}
+  #demo .sw-tools{padding:6px 13px}
+  #demo .sw-picker{gap:9px;font-size:.94rem}
+  #demo #options button{min-width:42px;min-height:38px}
+  #demo .sw-pair{grid-template-columns:1fr}
+  #demo .sw-model{padding:9px 14px}
+  #demo .sw-model h3{font-size:1rem}
+  #demo .sw-model+.sw-model{border-left:0;border-top:1px solid var(--hair)}
+  #demo .sw-model svg{max-height:116px;margin:1px auto}
+  #demo .sw-reactions,#demo .sw-reactions b{font-size:.885rem}
+  #demo .sw-decision{padding:12px 14px;gap:9px;flex-direction:column;align-items:stretch}
+  #demo .sw-decision h3{font-size:1.06rem}
+  #demo .sw-decision p{font-size:1rem}
+  #demo .sw-key{gap:6px 12px}
+}
+@media(max-width:360px){
+  #demo #options button{min-width:36px}
+  #demo .sw-model{padding-inline:10px}
+  #demo .sw-picker{font-size:.875rem;gap:6px}
+  #demo .sw-tools{padding-inline:9px;gap:4px}
+}
 .check{padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--hair)}.check b{letter-spacing:-.015em}.check small{display:block;color:var(--gray);font-size:.89rem}
 .status{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-size:.88rem;font-weight:bold}.status.fail{color:var(--red)}
 details{border-top:1px solid var(--hair);padding:14px 24px}summary{font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:1.3rem var(--mono);color:var(--blue)}details[open] summary:after{content:'−'}
@@ -350,7 +413,7 @@ nav .brand,.footerMark{flex:none}
 .footerMark{display:grid;justify-items:start;gap:4px}
 .footerMark>span{font-size:.9rem;color:var(--gray)}
 footer p{max-width:44ch}
-@media(max-width:1090px){.wrap{width:91%}.hero .wrap{grid-template-columns:47% 53%}.heroCopy .action{font-size:.95rem;padding:14px 16px}.heroCopy .flex{gap:10px}.workbench,.results{padding:20px}footer .wrap{flex-wrap:wrap}.scene{width:104%;margin-left:-2%}}
+@media(max-width:1090px){.wrap{width:91%}.hero .wrap{grid-template-columns:47% 53%}.heroCopy .action{font-size:.95rem;padding:14px 16px}.heroCopy .flex{gap:10px}footer .wrap{flex-wrap:wrap}.scene{width:104%;margin-left:-2%}}
 @media(max-width:890px){
   .navlinks{gap:18px;margin-right:10px}
   .brand{font-size:1.25rem}
@@ -358,8 +421,6 @@ footer p{max-width:44ch}
   .under .flex{gap:22px}
   .demoTitle{gap:10px}
   .demoTitle .caption{margin:0}
-  .workbench,.results{padding:16px}
-  .workbench p{min-height:0}
   .stage{grid-template-columns:35px 1fr;gap:12px}
   .stage svg{width:32px;height:32px}
 }
@@ -370,9 +431,6 @@ footer p{max-width:44ch}
   .heroCopy p{font-size:1.05rem}
   .heroCopy .kicker{letter-spacing:.02em}
   .hero .wrap{grid-template-columns:48% 52%}
-  .grid{grid-template-columns:54% 46%}
-  .workbench{display:grid;align-content:center;grid-template-columns:minmax(0,1fr)}
-  #options button{font-size:.875rem;line-height:1.2;min-height:42px}
   .check{padding-block:8px}
   .check b{font-size:.94rem}
   .under p{max-width:none}
@@ -404,18 +462,12 @@ footer p{max-width:44ch}
   .heroCopy .flex{justify-content:center;margin-top:18px;gap:8px}
   .heroCopy .action{font-size:.94rem;min-height:46px;padding:12px 14px}
   .scene{width:min(108%,460px);margin:10px 0 0}
-  .grid,#pilot .wrap,.questions{grid-template-columns:1fr;gap:0}
+  #pilot .wrap,.questions{grid-template-columns:1fr;gap:0}
   .brief{padding:18px}
   .brief svg{display:none}
   .bench{margin-top:16px;border-radius:13px}
-  .workbench{border-right:0;border-bottom:1px solid var(--hair)}
-  .workbench,.results,details{padding:17px}
-  .workbench p{font-size:1rem}
-  .results h3{font-size:1.65rem}
+  details{padding:17px}
   .check small{font-size:.86rem}
-  #options{gap:3px;padding:3px}
-  #options button{font-size:.855rem;line-height:1.15;min-height:43px}
-  #elevation{width:106%;max-width:none;margin:15px -3%}
   .under .flex{flex-wrap:wrap;gap:4px 14px}
   .under .action{padding:12px 14px;min-height:46px}
   .stages,.answers{margin-top:20px}
@@ -433,7 +485,6 @@ footer p{max-width:44ch}
   .heroCopy .action{font-size:.89rem;padding-inline:12px}
   .heroCopy .icon{display:none}
   .under .flex{column-gap:10px}
-  .workbench,.results{padding:14px}
   .check{font-size:.93rem}
 }
 @media(max-width:440px){nav .contactNav .icon{display:none}}
@@ -445,8 +496,6 @@ footer p{max-width:44ch}
   .scene{max-width:552px}
   .bench{margin-top:16px}
   .brief{padding-block:12px}
-  .workbench,.results{padding-block:16px}
-  #elevation{max-width:500px;margin-block:8px}
   .check{padding-block:8px}
   .bench details{padding-block:12px}
   .under{margin-top:12px}
@@ -483,23 +532,52 @@ footer p{max-width:44ch}
 </div>
 <figure class="scene"><svg id="heroBeam" viewBox="0 0 720 508" role="img" aria-label="A structural beam. A 20 kilonewton load requested at 2 meters from the left sits at 6 meters instead."></svg></figure></div>
 </section>
-<section id="demo" class="wrap">
+<section id="demo" class="wrap" aria-labelledby="demoHeading">
 <div class="kicker">SolverWitness demo</div>
-<div class="demoTitle flex split"><h2>One beam. Three possible edits.</h2><span class="caption">Synthetic case · 8 m span</span></div>
+<div class="demoTitle flex split">
+  <h2 id="demoHeading">Both models balance. <em>Would you ship?</em></h2>
+  <span class="caption">Simulated release test</span>
+</div>
 <div class="bench">
-<blockquote class="brief"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l7 7-7 7m9-1h9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Move the 20 kN load from midspan to <b>2 m from the left support</b>. Keep everything else unchanged.</blockquote>
-<div class="grid">
-<div class="workbench">
-<div id="options" role="group" aria-label="Simulated AI response"><button data-x="6" aria-pressed="true">Wrong end</button><button data-x="4" aria-pressed="false">No move</button><button data-x="2" aria-pressed="false">Correct edit</button></div>
-<svg id="elevation" viewBox="0 0 520 214" role="img" aria-label="Simulated load position and reactions"></svg>
-<p id="interpretation" aria-live="polite"></p>
+  <blockquote class="brief" id="swInstruction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l7 7-7 7m9-1h9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Move the <b>20 kN point load</b> from midspan to <b>2 m from the left support</b>. Keep everything else unchanged.</blockquote>
+  <div class="sw-tools flex split">
+    <div class="sw-picker flex">
+      <span>AI update</span>
+      <div id="options" role="group" aria-label="Simulated AI update">
+        <button type="button" data-build="A" aria-pressed="true">A</button>
+        <button type="button" data-build="B" aria-pressed="false">B</button>
+        <button type="button" data-build="C" aria-pressed="false">C</button>
+      </div>
+    </div>
+    <span class="caption">8 m span · Pin at left · Roller at right</span>
+    <button type="button" class="softLink" id="swReset">Reset</button>
+  </div>
+  <div class="sw-pair">
+    <div class="sw-model" id="swReference"></div>
+    <div class="sw-model" id="swCandidate"></div>
+  </div>
+  <div class="sw-decision flex split" id="swDecision">
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <h3 id="verdict">Did the update follow the instruction?</h3>
+      <p id="interpretation"></p>
+    </div>
+    <button type="button" id="swRun" class="action">Run regression test</button>
+  </div>
+  <details id="swChecks" hidden>
+    <summary>Inspect test results</summary>
+    <div id="checks"></div>
+  </details>
+  <details id="swMath">
+    <summary>How the checks work</summary>
+    <p>Both beams have an 8 m span, a pin at the left, a roller at the right and no self-weight. Distances are measured from the left. Multiply each downward force by its distance, sum those moments and divide by 8 m to get the right reaction.</p>
+    <p id="equations"></p>
+    <p>Equilibrium holds by construction. Different loads can have the same total force and moment about the left support. We also compare each point load and check both the value and location of the peak bending moment. For these examples the moment varies linearly between loads, so checking the load points and supports captures the peak.</p>
+  </details>
 </div>
-<div class="results" aria-live="polite"><span class="caption">Test results</span><h3 id="verdict"></h3><div id="checks"></div></div>
+<div class="under flex split">
+  <p>These are simulated edits. This page calculates reactions and bending moments locally. No AI or external solver runs here.</p>
+  <div class="flex"><button class="softLink" id="downloadCase">Download JSON</button><button class="action ghost" data-open="report"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>View report</button></div>
 </div>
-<details><summary>How the checks work</summary><p>Assume a pin on the left, a roller on the right and a single 20 kN downward force. Ignore self-weight. With x measured in meters from the left, the right support reaction is 20 × x / 8. The left support carries the rest.</p><p id="equations"></p><p>Each simulated model balances by construction. The test compares its load position and reactions with the engineer’s agreed target. These two comparisons are related. The load magnitude, support types and span are fixed in this example.</p></details>
-</div>
-<div class="under flex split"><p>These are simulated edits. The browser calculates the reactions locally using static equilibrium. No AI or external solver runs here.</p>
-<div class="flex"><button class="softLink" id="downloadCase">Download JSON</button><button class="action ghost" data-open="report"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>View report</button></div></div>
 </section>
 <section id="pilot"><div class="wrap">
 <div><div class="kicker">Proposed pilot</div><h2>Turn one past mistake into a release test.</h2><p class="intro">Pick a model edit your team still checks by hand. A fictional example with the same failure mode is enough to start.</p><div class="pilotLinks"><button class="action" data-open="briefDialog">Draft a pilot brief</button><a class="softLink" data-topic="pilot" href="#contact">Discuss a pilot</a></div></div>
@@ -517,7 +595,7 @@ footer p{max-width:44ch}
 <details><summary>Can I test my own model here?</summary>
 <p>This demo uses three simulated edits to one beam. To explore a pilot, choose one task, agree on the expected change and identify fields that must stay fixed. A fictional example is enough for the first discussion.</p></details>
 <details><summary>What does the sample report include?</summary>
-<p>The report follows the edit you select. It compares expected and observed values for position, reactions and equilibrium. The JSON download includes the original instruction and starting model.</p>
+<p>The report follows the selected AI update. It compares point loads, equilibrium, support reactions and the peak bending moment. The JSON download includes the instruction, starting model and both sets of loads.</p>
 <button type="button" class="softLink" data-open="report">View sample report</button></details>
 <details><summary>Where does my pilot brief go?</summary>
 <p>The worksheet runs in your browser. It has no submit button and sends no draft to a server. Copy or download your text to keep it. Please leave out project names and confidential details.</p></details>
@@ -576,7 +654,7 @@ footer p{max-width:44ch}
 <h2 id="reportTitle">Beam load relocation</h2>
 <div class="caption"><span class="word">SolverWitness by SeeWind Labs</span> · Synthetic case · <span id="caseTitle"></span></div>
 <div class="panel"><h3 id="reportVerdict"></h3><p id="reportSummary"></p></div><div id="reportChecks"></div>
-<p>Initial load at 4 m. Target at 2 m from the left. One downward 20 kN force on an 8 m simply supported beam without self-weight.</p>
+<p>On an 8 m simply supported beam without self-weight, move one 20 kN load from midspan to 2 m from the left. Keep everything else unchanged.</p>
 <p>Local statics example for software testing only. No live AI, third-party product test or design approval.</p>
 <div class="flex actions"><button class="action" id="reportDownload">Download JSON</button><button class="action ghost" id="print">Print report</button></div></div></dialog>
 <dialog id="briefDialog" aria-labelledby="briefTitle"><div class="dialogInner">
@@ -670,52 +748,150 @@ function drawHero(){
  el('heroBeam').innerHTML=art
 }
 drawHero();
-const cases={6:'Wrong end',4:'No move',2:'Correct edit'};
-function testCase(x){
- if(![2,4,6].includes(x))throw new Error('Unsupported edit');
- const right=20*x/8,left=20-right;
- const v=left+right-20,m=right*8-20*x;
- const checks=[
-  {name:'Vertical balance',expected:'0 kN',observed:v+' kN',pass:v===0},
-  {name:'Moment about the left support',expected:'0 kN·m',observed:m+' kN·m',pass:m===0},
-  {name:'Position from the left',expected:'2 m',observed:x+' m',pass:x===2},
-  {name:'Reactions, left / right',expected:'15 / 5 kN',observed:left+' / '+right+' kN',pass:left===15&&right===5}];
- return {product:'SolverWitness',scope:'Synthetic statics example. Software testing only.',synthetic:true,variant:cases[x],instruction:'Move the 20 kN load from midspan to 2 m from the left support. Keep everything else unchanged.',initial:{span_m:8,supports:['pin','roller'],self_weight:false,P1_down_kN:20,x_from_left_m:4},expected:{x_from_left_m:2,left_kN:15,right_kN:5},observed:{x_from_left_m:x,left_kN:left,right_kN:right},checks,passed:checks.every(c=>c.pass)};
-}
-function elevation(data){
- const {x_from_left_m:x,left_kN:L,right_kN:R}=data.observed,off=44+54*x,ok=data.passed,col=ok?'#006e55':red;
- let svg='<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#d5dff2" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="520" height="214" fill="url(#grid)" opacity=".55"/>';
- const label=(a,b,t,c=ink,size=20,anchor='middle')=>'<text x="'+a+'" y="'+b+'" font-size="'+size+'" font-family="DM Sans,Arial" font-weight="bold" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>';
- svg+='<path d="M44 102H476" stroke="'+ink+'" stroke-width="8"/><g fill="#edf3ff" stroke="'+ink+'" stroke-width="2"><path d="M44 106l-16 25h32z M476 106l-13 18h26z"/><circle cx="469" cy="129" r="4"/><circle cx="483" cy="129" r="4"/><path d="M22 136h44m388 0h44"/></g>';
- if(!ok)svg+=label(152,25,'Target',blue,20)+'<path d="M152 36v58" stroke="'+blue+'" stroke-width="2.7" stroke-dasharray="5 4"/><circle cx="152" cy="102" r="6" fill="white" stroke="'+blue+'" stroke-width="3"/>';
- svg+=label(off,25,'20 kN',col,21)+'<path d="M'+off+' 35v45" stroke="'+col+'" stroke-width="4"/><path d="M'+off+' 98l-9-22h18z" fill="'+col+'"/>';
- svg+='<path d="M44 161H'+off+'M44 151v20M'+off+' 116v55" fill="none" stroke="#637897" stroke-width="1.6"/><rect x="'+((44+off)/2-23)+'" y="146" width="46" height="28" fill="#f7faff"/>'+label((44+off)/2,167,x+' m',col,20);
- svg+=label(18,204,'Left  '+L+' kN',ink,21,'start')+label(502,204,'Right  '+R+' kN',ink,21,'end');
- el('elevation').setAttribute('aria-label','Load at '+x+' m from the left. Reactions of '+L+' kN left and '+R+' kN right.');
- el('elevation').innerHTML=svg;
-}
-let current;
-function render(x){
- current=testCase(x);elevation(current);
- const {left_kN:L,right_kN:R}=current.observed;
- for(const btn of document.querySelectorAll('[data-x]'))btn.setAttribute('aria-pressed',String(+btn.dataset.x===x));
- const verdict=current.passed?'The edit matches the request.':'The beam balances. The edit fails.';
- const story=x===6?'The assistant measured from the right. The load sits at 6 m instead of 2 m, reversing the two reactions.':x===4?'The assistant left the load at midspan. Both supports carry 10 kN, even though the engineer asked for an off-center load.':'The assistant moved the load to 2 m from the left. The reactions now match the expected 15 kN and 5 kN.';
- const rows=current.checks.map(c=>'<div class="check"><div><b>'+c.name+'</b><small>'+(c.pass?c.observed+' as expected':'Expected '+c.expected+' · Got '+c.observed)+'</small></div><span class="status '+(c.pass?'':'fail')+'">'+(c.pass?'Pass':'Fail')+'</span></div>').join('');
- el('checks').innerHTML=el('reportChecks').innerHTML=rows;
- el('verdict').textContent=el('reportVerdict').textContent=verdict;
- el('interpretation').textContent=el('reportSummary').textContent=story;
- el('caseTitle').textContent=cases[x];
- el('equations').textContent='Right = 20 × '+x+' / 8 = '+R+' kN\nLeft = 20 − '+R+' = '+L+' kN\nMoment residual = 8 × '+R+' − 20 × '+x+' = 0 kN·m';
-}
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>render(+b.dataset.x));render(6);
+// Same approved edit and loads drive the diagrams, report and downloadable record.
+(() => {
+  const span=8;
+  const approved=[{x:2,load:20}];
+  const updates={
+    A:[{x:6,load:20}],
+    B:[{x:1,load:10},{x:3,load:10}],
+    C:[{x:2,load:20}]
+  };
+  const nextBuild={A:'B',B:'C',C:'A'};
+  const near=(a,b)=>Math.abs(a-b)<1e-8;
+  const points=r=>r.loads.map(p=>p.load+' kN at '+p.x+' m').join(' + ');
+  const reactions=r=>r.L+' / '+r.R+' kN';
+  const peak=r=>r.peak.M+' kN·m at '+r.peak.x+' m';
+  // Downward point forces only. Between consecutive load points M(x) is linear.
+  function solve(loads){
+    const total=loads.reduce((sum,p)=>sum+p.load,0);
+    const moment=loads.reduce((sum,p)=>sum+p.x*p.load,0);
+    const R=moment/span,L=total-R;
+    const xs=[0,...loads.map(p=>p.x),span].sort((a,b)=>a-b);
+    const diagram=xs.map(x=>({x,M:L*x-loads.reduce((s,p)=>s+p.load*Math.max(0,x-p.x),0)}));
+    const peak=diagram.reduce((a,b)=>a.M>b.M?a:b);
+    const residuals={force_kN:L+R-total,moment_kNm:R*span-moment};
+    return {loads,total,L,R,peak,diagram,residuals,balanced:near(residuals.force_kN,0)&&near(residuals.moment_kNm,0)};
+  }
+  function evaluate(build){
+    const ref=solve(approved),candidate=solve(updates[build]);
+    const sameLoad=ref.loads.length===candidate.loads.length &&
+      ref.loads.every((p,i)=>near(p.x,candidate.loads[i].x)&&near(p.load,candidate.loads[i].load));
+    const sameReactions=near(ref.L,candidate.L)&&near(ref.R,candidate.R);
+    const samePeak=near(ref.peak.M,candidate.peak.M)&&near(ref.peak.x,candidate.peak.x);
+    const checks=[
+      {name:'Equilibrium residuals',expected:'0 kN, 0 kN·m',observed:candidate.residuals.force_kN+' kN, '+candidate.residuals.moment_kNm+' kN·m',pass:candidate.balanced},
+      {name:'Reactions, left / right',expected:reactions(ref),observed:reactions(candidate),pass:sameReactions},
+      {name:'Point loads from the left',expected:points(ref),observed:points(candidate),pass:sameLoad},
+      {name:'Peak bending moment',expected:peak(ref),observed:peak(candidate),pass:samePeak}
+    ];
+    const passed=checks.every(c=>c.pass);
+    let verdict='This edit passes.',story='The load, support reactions and bending moment match the approved model.';
+    if(!passed){
+      verdict='Hold the update. The load is at the wrong end.';
+      story='The load is 2 m from the right instead of the left. The support reactions are reversed.';
+      if(sameReactions){
+        verdict='Hold the update. Same reactions, different loads.';
+        story='Two 10 kN loads replaced one 20 kN load. The peak bending moment changed from '+peak(ref)+' to '+peak(candidate)+'.';
+      }
+    }
+    return {build,ref,candidate,checks,passed,verdict,story};
+  }
+  function draw(key,title,r,color){
+   const x=v=>40+52*v;
+   let svg='<svg viewBox="0 0 496 170" role="img" aria-label="8 meter beam. '+r.loads.map(p=>p.load+' kilonewtons at '+p.x+' meters from the left').join(' and ')+'"><g stroke="#385881" stroke-width="2" fill="#d4e4fe"><path d="M40 87 22 111H58Z M456 87l-14 18h28Z"/><circle cx="448" cy="110" r="4"/><circle cx="464" cy="110" r="4"/><path d="M17 115h46m370 0h46"/></g><rect x="34" y="75" width="428" height="14" rx="1" fill="#2c55c5"/><path d="M35 82H461" stroke="#85a8ff" stroke-width="5"/><path d="M40 126v21m416-21v21M40 137h181m54 0h181M35 142l10-10m406 10 10-10" stroke="#607897" stroke-width="1.7"/><g font-family="DM Sans,Arial" text-anchor="middle" font-weight="700" font-size="20"><text x="248" y="144" fill="#425675">8 m</text>';
+   r.loads.forEach(p=>{
+    svg+='<g transform="translate('+x(p.x)+' 0)" fill="'+color+'"><text y="21">'+p.load+' kN</text><path d="M-2 29H2V58H9L0 75 -9 58H-2Z"/><path d="M0 89v13" stroke="'+color+'" stroke-width="2"/><text y="123">'+p.x+' m</text></g>';
+   });
 
+   const status=r.balanced?'<span class="status">✓ Balanced</span>':'<span class="status fail">Unbalanced</span>';
+   el(key).innerHTML='<div class="flex split"><h3>'+title+'</h3>'+status+'</div>'+svg+'</g></svg><div class="sw-reactions flex split"><span class="sw-label">Reactions</span><span>Left <b>'+r.L+' kN</b></span><span>Right <b>'+r.R+' kN</b></span></div>';
+  }
+  function momentChart(data){
+    const x=v=>38+v*55,y=v=>150-v*4;
+    const series=(r,color,dashed)=>{
+      const path=r.diagram.map(p=>x(p.x)+','+y(p.M)).join(' ');
+      return '<polyline fill="none" stroke="'+color+'" stroke-width="'+(dashed?3:4)+'" stroke-linejoin="round" '+(dashed?'stroke-dasharray="9 6"':'')+' points="'+path+'"/>';
+    };
+    const label='Approved peak '+peak(data.ref)+'. AI update '+data.build+' peak '+peak(data.candidate)+'.';
+    const xticks=[0,2,4,6,8].map(n=>'<text x="'+x(n)+'" y="175" text-anchor="middle">'+n+' m</text>').join('');
+    const grid=[0,10,20,30].map(n=>'<path d="M38 '+y(n)+'h440" stroke="#d3ddea"/><text x="29" y="'+(y(n)+5)+'" text-anchor="end">'+n+'</text>').join('');
+    return '<div class="sw-chart"><h3>Bending moment (kN·m)</h3>'+
+      '<svg viewBox="0 0 505 188" role="img" aria-label="'+label+'"><g font-size="17" fill="#465b77">'+grid+xticks+'</g>'+
+      series(data.ref,'#274be3',false)+series(data.candidate,'#7537aa',true)+'</svg>'+
+      '<div class="sw-key"><span>Approved model</span><span>AI update '+data.build+'</span></div></div>';
+  }
+  const run=el('swRun'),details=el('swChecks');
+  let active,revealed;
+  function select(build){
+    active=evaluate(build);
+    revealed=false;
+    for(const b of document.querySelectorAll('#options [data-build]')){
+      b.setAttribute('aria-pressed',String(b.dataset.build===build));
+    }
+    draw('swReference','Approved model',active.ref,'#244be5');
+    draw('swCandidate','AI update '+build,active.candidate,'#6e39ac');
+    delete el('swDecision').dataset.result;
+    el('verdict').textContent='Did the update follow the instruction?';
+    el('interpretation').textContent='';
+    run.textContent='Run regression test';
+    details.hidden=true;
+    details.open=false;
+    el('swMath').open=false;
+    const r=active.candidate;
+    const terms=r.loads.map(p=>p.load+' × '+p.x).join(' + ');
+    el('equations').textContent='Update '+build+'\nRight = ('+terms+') / '+span+' = '+r.R+' kN\nLeft = '+r.total+' − '+r.R+' = '+r.L+' kN';
+    // Sample report is available from the header even before a run.
+    el('caseTitle').textContent='AI update '+build;
+    el('reportVerdict').textContent=active.verdict;
+    el('reportSummary').textContent=active.story;
+    const rows=active.checks.map(c=>'<div class="check"><div><b>'+c.name+'</b><small>'+
+      (c.pass?c.observed+' as expected':'Expected '+c.expected+' · Got '+c.observed)+
+      '</small></div><span class="status '+(c.pass?'':'fail')+'">'+(c.pass?'Pass':'Fail')+'</span></div>').join('');
+    el('reportChecks').innerHTML=rows;
+    el('checks').innerHTML=rows+momentChart(active);
+  }
+  run.onclick=()=>{
+    if(revealed){
+      select(nextBuild[active.build]);
+      el('options').scrollIntoView({block:'nearest'});
+      return;
+    }
+    revealed=true;
+    el('swDecision').dataset.result=active.passed?'pass':'fail';
+    el('verdict').textContent=active.verdict;
+    el('interpretation').textContent=active.story;
+    run.textContent=active.build==='C'?'Start over':'Try update '+nextBuild[active.build];
+    details.hidden=false;
+    details.scrollIntoView({block:'nearest'});
+  };
+  const exportSide=r=>({
+    loads:r.loads.map(p=>({x_from_left_m:p.x,down_kN:p.load})),
+    left_kN:r.L,right_kN:r.R,peak_kNm:r.peak.M,peak_x_m:r.peak.x,
+    residuals:r.residuals
+  });
+  el('downloadCase').onclick=el('reportDownload').onclick=()=>{
+    const record={
+      product:'SolverWitness',schema_version:2,synthetic:true,
+      scope:'Local statics example. Software testing only.',
+      variant:'AI update '+active.build,
+      instruction:el('swInstruction').textContent.trim(),
+      initial:{span_m:span,supports:['pin','roller'],self_weight:false,loads:[{x_from_left_m:4,down_kN:20}]},
+      expected:exportSide(active.ref),observed:exportSide(active.candidate),
+      checks:active.checks,passed:active.passed
+    };
+    download(JSON.stringify(record,null,2),'solver-witness-update-'+active.build+'.json','application/json');
+  };
+  for(const b of document.querySelectorAll('#options [data-build]'))b.onclick=()=>select(b.dataset.build);
+  el('swReset').onclick=()=>select('A');
+  const start=new URLSearchParams(location.search).get('case');
+  select(Object.hasOwn(updates,start)?start:'A');
+})();
 function download(data,name,type){
  const url=URL.createObjectURL(new Blob([data],{type:type}));
  const a=document.createElement('a');a.href=url;a.download=name;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
 }
-el('downloadCase').onclick=el('reportDownload').onclick=()=>download(JSON.stringify(current,null,2),'beam-edit-'+current.observed.x_from_left_m+'m.json','application/json');
 el('print').onclick=()=>window.print();
 const nav=document.querySelector('nav');
 function menu(open){nav.classList.toggle('open',open);el('menuToggle').setAttribute('aria-expanded',String(open))}
@@ -742,6 +918,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
  if(id==='briefDialog')notes();
  if(nav.contains(b))menu(false);
  el(id).showModal();
+ if(id==='report')el(id).scrollTop=0;
 });
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 // Set this to a verified, public inbox to enable mail links. Keep it empty for the demo.
